@@ -1,0 +1,22 @@
+{
+    "appearance": {
+        "transparency": {
+            "enabled": false
+        }
+    },
+    "dashboard": {
+        "showClockSeconds": false
+    },
+    "general": {
+        "apps": {
+            "explorer": [
+                "nautilus",
+                "--new-window"
+            ]
+        },
+        "logo": "/usr/share/icons/hicolor/scalable/places/ubuntu_badge-symbolic.svg"
+    },
+    "paths": {
+        "wallpaperDir": "~/Imagens/Wallpapers"
+    }
+}

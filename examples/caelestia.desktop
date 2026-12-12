@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Caelestia (Hyprland)
+Comment=Caelestia Shell on Hyprland
+Exec=/usr/local/bin/caelestia-session
+TryExec=/usr/local/bin/caelestia-session
+Type=Application

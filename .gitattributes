@@ -1,0 +1,2 @@
+# Patches contêm linhas de contexto com espaço obrigatório.
+patches/*.patch -whitespace

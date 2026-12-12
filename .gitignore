@@ -1,0 +1,6 @@
+result*
+*.tar.gz
+*.log
+.env
+.env.*
+backup/

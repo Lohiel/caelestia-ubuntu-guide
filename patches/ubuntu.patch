@@ -1,0 +1,76 @@
+diff --git a/assets/pam.d/passwd b/assets/pam.d/passwd
+index 4b14064..9a86e22 100644
+--- a/assets/pam.d/passwd
++++ b/assets/pam.d/passwd
+@@ -1,6 +1,3 @@
+ #%PAM-1.0
+-
+-auth    required                    pam_faillock.so     preauth
+-auth    [success=1 default=bad]     pam_unix.so         nullok
+-auth    [default=die]               pam_faillock.so     authfail
+-auth    required                    pam_faillock.so     authsucc
++# On Ubuntu, the Nix PAM helper is bridged to the host's privileged unix_chkpwd.
++auth required pam_unix.so
+diff --git a/components/filedialog/FolderContents.qml b/components/filedialog/FolderContents.qml
+index 0357224..571b6a4 100644
+--- a/components/filedialog/FolderContents.qml
++++ b/components/filedialog/FolderContents.qml
+@@ -180,7 +180,7 @@ Item {
+             }
+         }
+ 
+-        Visual {
++        Item {
+             id: icon
+ 
+             anchors.horizontalCenter: parent.horizontalCenter
+@@ -189,18 +189,37 @@ Item {
+ 
+             implicitWidth: Sizes.itemWidth - Tokens.padding.medium * 2
+             implicitHeight: implicitWidth
+-            fillMode: VisualSource.PreserveAspectFit
+-
+-            Component.onCompleted: {
+-                const file = item.modelData;
+-                if (file.isImage)
+-                    source = Qt.resolvedUrl(file.path);
+-                else if (!file.isDir)
+-                    source = Quickshell.iconPath(file.mimeType.replace("/", "-"), "application-x-zerosize");
+-                else if (root.dialog.cwd.length === 1 && ["Desktop", "Documents", "Downloads", "Music", "Pictures", "Public", "Templates", "Videos"].includes(file.name))
+-                    source = Quickshell.iconPath(`folder-${file.name.toLowerCase()}`);
+-                else
+-                    source = Quickshell.iconPath("inode-directory");
++
++            Visual {
++                anchors.fill: parent
++                visible: item.modelData.isDir || item.modelData.isImage
++                fillMode: VisualSource.PreserveAspectFit
++                source: {
++                    const file = item.modelData;
++                    if (file.isImage)
++                        return Qt.resolvedUrl(file.path);
++                    if (root.dialog.cwd.length === 1 && ["Desktop", "Documents", "Downloads", "Music", "Pictures", "Public", "Templates", "Videos"].includes(file.name))
++                        return Quickshell.iconPath(`folder-${file.name.toLowerCase()}`);
++                    return Quickshell.iconPath("inode-directory");
++                }
++            }
++
++            Image {
++                id: fileIcon
++                anchors.fill: parent
++                visible: !item.modelData.isDir && !item.modelData.isImage
++                fillMode: Image.PreserveAspectFit
++                sourceSize: Qt.size(width, height)
++                readonly property string iconName: item.modelData.mimeType.replace("/", "-")
++                property bool useFallback: false
++                onIconNameChanged: useFallback = false
++                source: visible ? Qt.resolvedUrl(useFallback
++                    ? "/usr/share/icons/Papirus-Dark/64x64/mimetypes/application-x-zerosize.svg"
++                    : `/usr/share/icons/Papirus-Dark/64x64/mimetypes/${iconName}.svg`) : ""
++                onStatusChanged: {
++                    if (status === Image.Error && !useFallback)
++                        useFallback = true;
++                }
+             }
+         }
+ 
