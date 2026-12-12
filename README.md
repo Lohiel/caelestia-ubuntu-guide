@@ -1,6 +1,6 @@
 # Caelestia on Ubuntu with Hyprland
 
-A guide based on a real **Ubuntu 26.04.1 LTS** installation with Intel graphics/i915 and **6.9 GiB of usable RAM**.
+A guide to installing and configuring Caelestia with Hyprland on **Ubuntu 26.04.1 LTS**.
 
 The goal is to run the official Caelestia Shell, CLI, and dotfiles while keeping GNOME and GDM available for recovery. This repository is an independent Ubuntu adaptation, not an official Caelestia distribution.
 
