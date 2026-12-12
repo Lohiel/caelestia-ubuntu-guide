@@ -1,33 +1,33 @@
-# Validação e limites
+# Validation and limitations
 
-| Item | Evidência na máquina original |
+| Item | Evidence from the original machine |
 |---|---|
-| Ubuntu 26.04.1, Intel/i915, RAM e swap | Auditoria local |
-| Sessão Caelestia pelo GDM | Usuário entrou e utilizou |
-| Layout br e touchpad | Usuário confirmou ambos bons |
-| PAM com senha local | Teste em terminal e desbloqueio real confirmados |
-| Wallpapers em Imagens/Wallpapers | Cinco arquivos retornados pelo IPC e confirmação visual |
-| Cores dinâmicas | CLI confirmou `dynamic`; acompanhamento visual após cada troca não foi formalmente medido |
-| Ícones de arquivos corrigidos | Usuário confirmou todos normais; versão corrigida ativada no perfil |
-| Files em Super+E, Zen em Super+W | Configuração e executáveis verificados; teste de cada tecla não formalmente registrado |
-| ZRAM única após reboot | Pendente: usuário preferiu continuar sem reiniciar |
-| Compartilhamento de tela | Precisa de teste funcional; serviço existente não comprova captura |
-| Bluetooth, áudio, Wi-Fi, brilho e suspensão | Componentes detectados; não há registro completo de teste funcional final de todos |
-| Desempenho/bateria | Sem benchmark comparativo controlado |
-| Guia executado em VM limpa | Pendente |
+| Ubuntu 26.04.1, Intel/i915, RAM, and swap | Local audit |
+| Caelestia session through GDM | Owner logged in and used it |
+| Brazilian keyboard and touchpad | Owner confirmed both worked well |
+| Local-password PAM | Terminal test and real unlock confirmed |
+| Wallpapers under Imagens/Wallpapers | Five files returned through IPC; visual confirmation |
+| Dynamic colors | CLI returned `dynamic`; each visual transition was not formally measured |
+| Fixed file icons | Owner confirmed all icons were normal; fixed package activated in profile |
+| Files on Super+E, Zen on Super+W | Configuration and executables checked; each keystroke not formally recorded |
+| Single ZRAM manager after reboot | Pending: owner chose to continue without rebooting |
+| Screen sharing | Functional test needed; service presence does not prove capture works |
+| Bluetooth, audio, Wi-Fi, brightness, suspend | Components detected; final functional validation was not recorded for every feature |
+| Performance/battery | No controlled comparative benchmark |
+| Complete guide on a clean VM | Pending |
 
-## Checklist para outra máquina
+## Checklist for another machine
 
-- Login GNOME e GDM continuam disponíveis.
-- Hyprland inicia com renderização de GPU, sem erros de configuração.
-- Super+E/W/T funcionam; layout e touchpad adequados.
-- Wallpaper aparece, `dynamic` está ativo e troca de imagem muda a paleta.
-- Nexus e seletor abrem com ícones normais.
-- Senha desbloqueia; uma senha incorreta não desbloqueia.
-- Som, microfone, headset Bluetooth, Wi-Fi e brilho funcionam.
-- Suspensão retorna com tela, áudio e rede operantes.
-- Navegador compartilha monitor/janela e encerra a captura corretamente.
-- ZRAM e swap estão sem gerenciadores duplicados após reboot autorizado.
-- O caminho de rollback foi conferido e o backup existe.
+- GNOME login and GDM remain available.
+- Hyprland starts with GPU rendering and no configuration errors.
+- Super+E/W/T work; keyboard layout and touchpad suit the hardware.
+- Wallpapers appear, `dynamic` is active, and selecting another image changes the palette.
+- Nexus and the file picker open with normal icons.
+- The correct password unlocks; an incorrect password does not.
+- Speakers, microphone, Bluetooth headset, Wi-Fi, and brightness work.
+- Suspend/resume restores display, audio, and networking.
+- The browser shares a monitor/window and ends capture correctly.
+- ZRAM and swap have no competing managers after an authorized reboot.
+- Rollback instructions have been checked and a backup exists.
 
-Não publique logs contendo nomes, caminhos pessoais, redes, tokens ou outros dados privados em uma issue.
+Review logs for personal names, paths, networks, tokens, and other private information before posting an issue.

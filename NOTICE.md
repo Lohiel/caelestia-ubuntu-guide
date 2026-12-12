@@ -1,7 +1,7 @@
-# Créditos e licença
+# Credits and licensing
 
-Documentação baseada no trabalho de instalação e configuração realizado com o proprietário deste repositório. Caelestia Shell, CLI, dotfiles, Hyprland e nixGL pertencem aos respectivos projetos e colaboradores.
+This documentation is based on installation and configuration work carried out with this repository's owner. Caelestia Shell, CLI, dotfiles, Hyprland, and nixGL belong to their respective projects and contributors.
 
-O patch em `patches/ubuntu.patch` modifica arquivos do [Caelestia Shell](https://github.com/caelestia-dots/shell), revisão `df1bf2a5d204d636461ab0cb6d399f49b39c139f`, sob GPL-3.0. A referência de atalhos deriva dos [dotfiles oficiais](https://github.com/caelestia-dots/caelestia), revisão `66125ba4c71072fe1a290f40c9656b7917b7a8c9`. Distribuímos este repositório sob GPL-3.0, com o texto em LICENSE. Marcas e ícones permanecem de seus titulares; não redistribuímos wallpapers nem arquivos pessoais.
+`patches/ubuntu.patch` modifies files from [Caelestia Shell](https://github.com/caelestia-dots/shell), revision `df1bf2a5d204d636461ab0cb6d399f49b39c139f`, under GPL-3.0. The shortcut reference derives from the [official dotfiles](https://github.com/caelestia-dots/caelestia), revision `66125ba4c71072fe1a290f40c9656b7917b7a8c9`. This repository is distributed under GPL-3.0; the full text is in LICENSE. Trademarks and icons belong to their respective owners. Wallpapers and personal files are not redistributed.
 
-A adaptação não é afiliada nem homologada pelos projetos oficiais. Melhorias gerais devem ser propostas a montante com um exemplo reproduzível.
+This adaptation is not affiliated with or endorsed by the upstream projects. Propose generally applicable improvements upstream with a reproducible example.

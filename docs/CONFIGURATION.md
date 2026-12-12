@@ -1,59 +1,59 @@
-# Configuração e personalização
+# Configuration and customization
 
-Abra o **Nexus** na sessão Hyprland:
+Open **Nexus** inside the Hyprland session:
 
 ```bash
 caelestia shell nexus open
 ```
 
-Também há a ação `>settings` no lançador aberto com Super. O Nexus reúne papel de parede/estilo, painéis, barra, lançador, notificações, áudio, rede e Bluetooth. Algumas opções avançadas continuam em arquivos.
+You can also use `>settings` in the launcher opened with Super. Nexus includes wallpaper/style, panels, the bar, launcher, notifications, audio, network, and Bluetooth. Some advanced options are configured through files.
 
-| Arquivo | Finalidade |
+| File | Purpose |
 |---|---|
-| `~/.config/caelestia/shell.json` | Aparência do Shell, widgets, apps e wallpapers |
-| `~/.config/caelestia/hypr-vars.lua` | Aplicativos, atalhos, blur, arredondamento, bordas e espaços |
-| `~/.config/caelestia/hypr-user.lua` | Ajustes do notebook e hooks próprios |
-| `~/.config/caelestia/monitors/SAIDA/shell.json` | Opções específicas por monitor |
-| `~/.config/hypr/variables.lua` | Referência dos padrões oficiais |
+| `~/.config/caelestia/shell.json` | Shell appearance, widgets, applications, and wallpapers |
+| `~/.config/caelestia/hypr-vars.lua` | Applications, shortcuts, blur, rounding, borders, and gaps |
+| `~/.config/caelestia/hypr-user.lua` | Laptop-specific settings and custom hooks |
+| `~/.config/caelestia/monitors/OUTPUT/shell.json` | Per-monitor options |
+| `~/.config/hypr/variables.lua` | Official defaults reference |
 
-Prefira os arquivos de usuário aos arquivos oficiais. O Hyprland desta receita usa Lua: não cole exemplos de `hyprland.conf` sem traduzir para a API da versão instalada.
+Prefer user override files to editing upstream defaults. This Hyprland revision uses Lua: translate `hyprland.conf` examples to the installed Lua API before using them.
 
-## Teclado e touchpad
+## Keyboard and touchpad
 
-O exemplo configura layout brasileiro `br`, sensibilidade `0.3`, rolagem `1.0` e permite movimento durante digitação. Foi aprovado pelo usuário deste VivoBook; ajuste ao seu teclado físico. `br` não é adequado a todo teclado vendido no Brasil.
+The example uses the Brazilian `br` layout, sensitivity `0.3`, scroll factor `1.0`, and allows touchpad movement while typing. The owner confirmed these settings on the reference VivoBook; adapt them to your physical keyboard and preferences. Not every keyboard sold in Brazil uses the same layout.
 
-Depois de editar, execute `hyprctl reload` **no terminal do Hyprland** e confira `hyprctl configerrors` se disponível na sua versão.
+After editing, run `hyprctl reload` **from a Hyprland terminal** and check `hyprctl configerrors` if supported by your version.
 
-## Files e navegador
+## Files and browser
 
-Em `hypr-vars.lua`: `fileExplorer = "nautilus"` faz Super+E abrir Files. Para Zen Flatpak: `browser = "flatpak run app.zen_browser.zen"`. Antes, confira `flatpak info app.zen_browser.zen`; o guia não instala o navegador. Isso não altera o navegador padrão global.
+In `hypr-vars.lua`, `fileExplorer = "nautilus"` makes Super+E open GNOME Files. For Zen Flatpak, use `browser = "flatpak run app.zen_browser.zen"`. Verify `flatpak info app.zen_browser.zen` first; this guide does not install the browser. This shortcut does not change the global default browser.
 
-O Shell também pode usar `general.apps.explorer = ["nautilus", "--new-window"]` em JSON para abrir diretórios pelo Files.
+The Shell can also use `general.apps.explorer = ["nautilus", "--new-window"]` in JSON to open directories with Files.
 
-## Wallpapers e cores
+## Wallpapers and colors
 
 ```bash
 PICTURES_DIR="$(xdg-user-dir PICTURES)"
 mkdir -p "$PICTURES_DIR/Wallpapers"
 ```
 
-Em `shell.json`, configure `paths.wallpaperDir` com o caminho correspondente. Não apague as imagens da pasta anterior. Coloque PNG/JPG/WebP na nova pasta e abra `>wallpaper` no lançador. Se mostrar o caminho antigo, reinicie somente o Shell, no terminal da sessão Hyprland:
+Set `paths.wallpaperDir` in `shell.json` to that directory. Keep existing images in the old directory until you have copied and checked them. Add PNG/JPG/WebP files and open `>wallpaper` in the launcher. If the picker still shows the old directory, restart only the Shell from the Hyprland session's terminal:
 
 ```bash
 caelestia shell -r -d
 ```
 
-Não reinicie o Shell via terminal remoto ou GNOME copiando apenas WAYLAND_DISPLAY: faltam variáveis da sessão e da integração gráfica.
+Do not restart the Shell from a remote or GNOME terminal by copying only WAYLAND_DISPLAY: the session and graphics integration require additional environment variables.
 
 ```bash
 caelestia scheme set -n dynamic
 caelestia scheme get -n
 ```
 
-O esquema deve retornar `dynamic`. Temas como Catppuccin mantêm uma paleta fixa. `>variant ` permite variar o algoritmo. `services.smartScheme` decide a seleção automática de claro/escuro com o wallpaper; não é o mesmo que escolher `dynamic`.
+The result should be `dynamic`. Themes such as Catppuccin use a fixed palette. `>variant ` changes the color generation algorithm. `services.smartScheme` controls automatic light/dark selection based on the wallpaper; it is separate from selecting the `dynamic` scheme.
 
-## Ícone Ubuntu e desempenho
+## Ubuntu logo and resource use
 
-O ícone sem fundo usado aqui é `/usr/share/icons/hicolor/scalable/places/ubuntu_badge-symbolic.svg`, se existir. Configure em `general.logo`. Não é necessário gerar uma imagem nova.
+The transparent Ubuntu logo used here is `/usr/share/icons/hicolor/scalable/places/ubuntu_badge-symbolic.svg`, if present. Set `general.logo` to its path. No new image is needed.
 
-O perfil de exemplo reduz blur para uma passagem e tamanho 6. O exemplo JSON desativa transparência do Shell e segundos do relógio. São preferências, não um benchmark. Mantenha `power-profiles-daemon`, evite duplicar gerenciadores de energia e compare consumo com a mesma carga antes de afirmar ganhos.
+The example uses one blur pass with size 6. The JSON example disables Shell transparency and clock seconds. These are preferences, not benchmark results. Keep `power-profiles-daemon`, avoid duplicate power management services, and compare consumption under the same workload before claiming improvements.

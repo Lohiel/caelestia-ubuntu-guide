@@ -1,5 +1,5 @@
 [Unit]
-Description=Portal Hyprland (substitua o caminho antes de usar)
+Description=Hyprland portal (replace the path before use)
 PartOf=graphical-session.target
 After=graphical-session.target
 ConditionEnvironment=WAYLAND_DISPLAY

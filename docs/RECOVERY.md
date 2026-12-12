@@ -1,32 +1,32 @@
-# Recuperação e manutenção
+# Recovery and maintenance
 
-## Retornar ao GNOME
+## Return to GNOME
 
-Salve o trabalho e selecione **Ubuntu** no GDM ao iniciar outra sessão. Se Hyprland estiver travado, use uma TTY com Ctrl+Alt+F3. Encerrar a sessão atual perde trabalho não salvo: não mate processos indiscriminadamente.
+Save your work and select **Ubuntu** in GDM when starting another session. If Hyprland is stuck, switch to a TTY with Ctrl+Alt+F3. Ending the current session loses unsaved work; avoid killing unrelated processes.
 
-## Rollback Nix
+## Nix rollback
 
 ```bash
 nix --extra-experimental-features 'nix-command flakes' profile history
 nix --extra-experimental-features 'nix-command flakes' profile rollback
 ```
 
-O rollback restaura a geração anterior do perfil, não arquivos de `~/.config`. Perfis de root e usuário são diferentes; confira quem instalou cada pacote. A máquina original manteve Shell antigo no perfil com prioridade 5 e corrigido com prioridade 4 (menor número vence). Uma instalação nova pode ter apenas uma versão. Reinicie o Shell no terminal Hyprland depois do rollback.
+Rollback restores a previous profile generation, not files under `~/.config`. Root and user profiles are separate; check which profile owns each package. The original machine kept the previous Shell at priority 5 and the fixed version at priority 4 (lower numbers win). A fresh installation may have only one version. Restart the Shell from a Hyprland terminal after rollback.
 
-## Restaurar configurações
+## Restore configuration
 
-Liste o backup antes de extrair: `tar -tzf CAMINHO_DO_BACKUP`. Extraia em pasta temporária, compare e copie somente os arquivos necessários. Não restaure todo o HOME por cima. Preserve mudanças feitas após o backup.
+List archive contents first with `tar -tzf BACKUP_PATH`. Extract into a temporary directory, compare, and restore only the necessary files. Do not overwrite the whole home directory. Preserve changes made after the backup.
 
-## Atualizações
+## Updates
 
-Registre versões e salve os arquivos antes. Atualize componentes em conjunto, revise o `flake.lock` e faça dry-run. Confirme que o patch ainda se aplica com `git apply --check`. Atualizar o Shell pode corrigir o problema a montante ou tornar o patch incompatível. Não reutilize hashes `/nix/store` de outra máquina como instrução de instalação.
+Record versions and back up configuration first. Update related components together, review `flake.lock`, and perform a dry run. Confirm that the patch still applies using `git apply --check`. An upstream update may fix the issue or make the patch incompatible. Do not copy another machine's `/nix/store` hashes as installation instructions.
 
-Evite `caelestia update` neste fluxo Ubuntu: a rotina geral dos dotfiles foi feita para o ecossistema Arch. Use o gerenciador de pacotes correspondente a cada origem e valide o ambiente após atualizar.
+Avoid `caelestia update` in this Ubuntu workflow: the general dotfiles update flow targets the Arch ecosystem. Use the package manager appropriate to each component's source, then validate the desktop again.
 
-## Desinstalar
+## Removal
 
-Primeiro inicie uma sessão GNOME e confirme áudio, rede e login. Remova só a entrada `/usr/share/wayland-sessions/caelestia.desktop` e o launcher `/usr/local/bin/caelestia-session` criados pelo guia. Liste `nix profile list`, identifique nomes exatos e use `nix profile remove NOME` para os componentes desejados, em cada perfil onde foram instalados.
+Start a GNOME session and verify login, audio, and networking first. Remove only `/usr/share/wayland-sessions/caelestia.desktop` and `/usr/local/bin/caelestia-session` created by this guide. Inspect `nix profile list`, identify exact package names, and use `nix profile remove NAME` for the desired components in each profile where they were installed.
 
-Arquive os diretórios Caelestia/Hyprland em vez de apagar suas preferências. Restaure serviços de portal de usuário a partir do backup. Retire `/etc/tmpfiles.d/caelestia-nix-pam.conf` somente quando nenhum Shell depender dele. Não remova o helper `/usr/sbin/unix_chkpwd`, que pertence ao Ubuntu. Não remova o Nix inteiro se outros aplicativos o usam.
+Archive Caelestia/Hyprland configuration instead of deleting preferences. Restore user portal services from the backup. Remove `/etc/tmpfiles.d/caelestia-nix-pam.conf` only when no remaining Shell depends on it. Never remove Ubuntu's `/usr/sbin/unix_chkpwd` helper. Keep Nix if other applications still use it.
 
-Limpeza de gerações antigas e coleta de lixo eliminam opções de rollback. Faça somente após revisar e autorizar o que perderá. Não remova GNOME/GDM nem drivers Intel como parte da desinstalação.
+Deleting old generations and collecting garbage removes rollback options. Review and authorize the loss of those generations first. Keep GNOME/GDM and Intel drivers during removal.

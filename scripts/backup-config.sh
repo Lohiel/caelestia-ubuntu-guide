@@ -9,7 +9,7 @@ for item in .config/hypr .config/caelestia .config/foot .config/fish .config/sta
     if [[ -e "$HOME/$item" ]]; then entries+=("$item"); fi
 done
 if (( ${#entries[@]} == 0 )); then
-    printf 'Nenhuma configuração existente para salvar.
+    printf 'No existing configuration to back up.
 '
     exit 0
 fi

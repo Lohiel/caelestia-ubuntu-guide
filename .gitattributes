@@ -1,2 +1,2 @@
-# Patches contêm linhas de contexto com espaço obrigatório.
+# Patch context lines require leading spaces.
 patches/*.patch -whitespace

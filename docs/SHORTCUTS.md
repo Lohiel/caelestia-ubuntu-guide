@@ -1,48 +1,48 @@
-# Atalhos completos
+# Complete shortcut reference
 
-Super = tecla Windows. Os valores abaixo são os padrões da revisão instalada; os aplicativos foram personalizados para Files e Zen.
+Super means the Windows key. These are the installed revision's configured shortcuts, with Files and Zen selected as application overrides.
 
-| Atalho | Ação |
+| Shortcut | Action |
 |---|---|
-| Super | Lançador |
-| Super+S | Mostrar/ocultar área especial; fecha outra área especial aberta |
-| Super+M / D / R | Áreas de música / comunicação / tarefas |
-| Ctrl+Shift+Esc | Monitor btop |
+| Super | Launcher |
+| Super+S | Show/hide the special workspace; hides another special workspace if one is open |
+| Super+M / D / R | Music / communication / tasks workspaces |
+| Ctrl+Shift+Esc | btop system monitor |
 | Super+T / W / E / C | Terminal / Zen / Files / editor |
-| Super+Q / F | Fechar / tela cheia |
-| Super+Alt+F | Maximizar com bordas |
-| Super+Alt+Espaço | Janela flutuante |
-| Super+P | Fixar janela |
-| Super+seta | Focar janela na direção |
-| Super+Shift+seta | Mover janela na direção |
-| Super+Z ou Super+arrastar botão esquerdo | Arrastar janela |
-| Super+X ou Super+arrastar botão direito | Redimensionar |
-| Super+1…0 | Área 1…10 |
-| Super+Alt+1…0 | Mover janela e acompanhar |
-| Super+Shift+1…0 | Mover janela sem acompanhar |
-| Super+N / K | Notificações / painéis |
-| Super+L | Bloquear |
-| Super+Shift+L | Suspender neste perfil |
-| Super+Alt+L | Restaurar Shell e bloqueio |
-| Ctrl+Alt+Delete | Sessão/energia |
-| Super+V | Histórico da área de transferência |
-| Super+Alt+V | Excluir itens do histórico |
-| Ctrl+Shift+Alt+V | Colar item mais recente |
-| Super+. | Emojis |
-| Print | Captura de tela |
-| Super+Shift+S | Captura com tela congelada |
-| Super+Shift+Alt+S | Captura de região |
-| Ctrl+Alt+R | Gravação |
-| Super+Alt+R | Gravação com áudio |
-| Super+Shift+Alt+R | Gravação de região |
-| Super+Shift+C | Seletor de cores |
-| Ctrl+Super+Alt+R | Reiniciar Shell |
-| Ctrl+Super+Shift+R | Encerrar Shell |
-| Super+Alt+F12 | Notificação de teste |
+| Super+Q / F | Close window / fullscreen |
+| Super+Alt+F | Maximize with borders |
+| Super+Alt+Space | Toggle floating window |
+| Super+P | Pin/unpin window |
+| Super+arrow | Focus a window in that direction |
+| Super+Shift+arrow | Move a window in that direction |
+| Super+Z or Super+left-button drag | Drag window |
+| Super+X or Super+right-button drag | Resize window |
+| Super+1…0 | Switch to workspace 1…10 |
+| Super+Alt+1…0 | Move window and follow it |
+| Super+Shift+1…0 | Move window without following |
+| Super+N / K | Notifications / panels |
+| Super+L | Lock |
+| Super+Shift+L | Suspend with this profile |
+| Super+Alt+L | Restore Shell and lock screen |
+| Ctrl+Alt+Delete | Session/power menu |
+| Super+V | Clipboard history |
+| Super+Alt+V | Delete clipboard history items |
+| Ctrl+Shift+Alt+V | Paste most recent item |
+| Super+. | Emoji picker |
+| Print | Screenshot |
+| Super+Shift+S | Screenshot with frozen screen |
+| Super+Shift+Alt+S | Region screenshot |
+| Ctrl+Alt+R | Screen recording |
+| Super+Alt+R | Recording with audio |
+| Super+Shift+Alt+R | Region recording |
+| Super+Shift+C | Color picker |
+| Ctrl+Super+Alt+R | Restart Shell |
+| Ctrl+Super+Shift+R | Stop Shell |
+| Super+Alt+F12 | Send test notification |
 
-Os aplicativos de música/comunicação/tarefas dependem do que estiver instalado. A configuração oficial tenta usar Spotify/spicetify, Discord e Todoist, entre outros; o atalho não os instala.
+Music, communication, and task shortcuts depend on installed applications. Upstream configuration attempts to use Spotify/spicetify, Discord, and Todoist, among others; pressing a shortcut does not install them.
 
-A referência abaixo preserva **todos os aliases** dos atalhos declarados, inclusive grupos, redimensionamento, mídia e áreas especiais. `Comma` = vírgula, `Period` = ponto, `Backslash` = barra invertida, `Equal` = tecla igual, `Minus` = tecla menos, `mouse_up/down` = rolagem.
+The reference below preserves **every declared alias**, including groups, resizing, media, and special workspaces. `Comma` means the comma key, `Period` the period key, `Backslash` the backslash key, `Equal` the equals key, `Minus` the minus key, and `mouse_up/down` mouse wheel scrolling.
 
 ```lua
     -- Modifier only, the actual binds will be mod + 0-9. These should be strings and not arrays.
@@ -138,4 +138,4 @@ A referência abaixo preserva **todos os aliases** dos atalhos declarados, inclu
 
 ```
 
-Além das variáveis, o arquivo `hypr/hyprland/keybinds.lua` associa as setas, botões do mouse, teclas físicas de brilho/volume/microfone e reprodução, reinício/encerramento e notificação de teste. Teclas Fn dependem do firmware do notebook. Os atalhos são da sessão Hyprland; GNOME tem sua própria configuração.
+In addition to these variables, `hypr/hyprland/keybinds.lua` binds arrows, mouse buttons, hardware brightness/volume/microphone/media keys, restart/stop commands, and the test notification. Fn behavior depends on laptop firmware. These bindings apply to Hyprland; GNOME has its own shortcuts.

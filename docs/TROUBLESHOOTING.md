@@ -1,14 +1,14 @@
-# Problemas encontrados e correções
+# Problems encountered and fixes
 
-## Congelamento durante build
+## Freezing during builds
 
-Na instalação original houve forte pressão de memória, aplicativos sem resposta e atrasos do GNOME superiores a 27 segundos. Não atribua toda falha exclusivamente ao Nix sem correlacionar sysstat/journal. O conjunto de medidas foi limitar paralelismo, priorizar substitutos binários, controlar RAM/swap do daemon e verificar espaço antes de continuar. Veja INSTALL.md.
+The original installation experienced high memory pressure, unresponsive applications, and GNOME event delays exceeding 27 seconds. Correlate sysstat and journal records before attributing every failure solely to Nix. Mitigations included limiting parallelism, preferring binary substitutes, limiting daemon RAM/swap, and checking disk space before proceeding. See INSTALL.md.
 
-Não rode coleta de lixo agressiva para ganhar espaço enquanto precisa de rollback. Não desative GNOME/GDM para “economizar RAM” durante o diagnóstico.
+Avoid aggressive garbage collection while you still need rollback generations. Keep GNOME/GDM available during diagnosis.
 
-## ZRAM duplicada
+## Duplicate ZRAM managers
 
-Investigue antes de alterar:
+Investigate before changing anything:
 
 ```bash
 systemctl status zramswap.service systemd-zram-setup@zram0.service --no-pager
@@ -18,23 +18,23 @@ zramctl
 swapon --show
 ```
 
-Confira `/etc/default/zramswap`, `/etc/systemd/zram-generator.conf` e os diretórios `.conf.d`. zram-tools e zram-generator podem disputar o mesmo dispositivo. Escolha um gerenciador com backup e autorização; não execute `swapoff` sob pressão de memória. A confirmação de inicialização após a limpeza exige reboot autorizado. No histórico deste projeto, o reboot de confirmação ficou pendente.
+Inspect `/etc/default/zramswap`, `/etc/systemd/zram-generator.conf`, and their `.conf.d` directories. zram-tools and zram-generator may compete for the same device. Select one manager with a backup and explicit authorization; do not run `swapoff` under memory pressure. Confirming startup after cleanup requires an authorized reboot. That reboot confirmation remained pending in this project's recorded history.
 
-## Sessão não aparece no GDM
+## Session missing from GDM
 
-Use launcher em `/usr/local/bin` com modo 0755 e entrada desktop com modo 0644. O GDM não deve depender de atravessar um HOME privado no `TryExec`. Preserve a sessão Ubuntu para recuperação.
+Place the launcher in `/usr/local/bin` with mode 0755 and the desktop entry with mode 0644. GDM must be able to access `TryExec` without traversing a private home directory. Keep the Ubuntu session available for recovery.
 
-## CLI retorna status 255 ao abrir Nexus
+## CLI exits with status 255 when opening Nexus
 
-Execute `caelestia-shell list --all -j`. Se a sessão usa outro caminho `/nix/store/...`, o CLI pode procurar uma instância de outra versão. Reinicie o Shell no terminal do Hyprland depois de atualizar o perfil. Não conclua que Nexus não existe: esta revisão possui a interface.
+Run `caelestia-shell list --all -j`. If the running session uses a different `/nix/store/...` path, the CLI may be looking for another package version's instance. After updating the profile, restart the Shell from a Hyprland terminal. This revision includes Nexus; an IPC failure does not mean the settings UI is absent.
 
-## Senha correta não desbloqueia
+## Correct password cannot unlock the screen
 
-O PAM do Nix esperava `/run/wrappers/bin/unix_chkpwd`, ausente no Ubuntu. A configuração original também tinha opções de faillock incompatíveis com a adaptação local. O patch usa `auth required pam_unix.so` no serviço PAM privado do Shell e um link tmpfiles para o helper Ubuntu.
+Nix PAM expected `/run/wrappers/bin/unix_chkpwd`, which was missing on Ubuntu. The original authentication file also contained faillock settings incompatible with the local adaptation. The patch uses `auth required pam_unix.so` in the Shell's private PAM service and a tmpfiles link to Ubuntu's helper.
 
-Isso **não equivale a toda a política PAM de login do Ubuntu**: é uma adaptação para senha local, sem a política adicional de faillock do original. Não aplique em contas centralizadas, ambientes com política de tentativas ou MFA sem revisão especializada. Não altere `/etc/pam.d/common-auth` nem copie permissões setuid para binários Nix.
+This is **not equivalent to Ubuntu's complete login PAM policy**. It is a local-password adaptation without the original additional faillock policy. Review it separately for centralized accounts, attempt limits, or MFA requirements. Do not edit `/etc/pam.d/common-auth` or add setuid permissions to Nix binaries.
 
-Verifique o helper nativo (`stat /usr/sbin/unix_chkpwd`) e instale o exemplo root-owned:
+Check the native helper with `stat /usr/sbin/unix_chkpwd`, then install the root-owned example:
 
 ```bash
 sudo install -m 0644 examples/caelestia-nix-pam.conf /etc/tmpfiles.d/caelestia-nix-pam.conf
@@ -42,18 +42,18 @@ sudo systemd-tmpfiles --create /etc/tmpfiles.d/caelestia-nix-pam.conf
 readlink -f /run/wrappers/bin/unix_chkpwd
 ```
 
-Os diretórios intermediários precisam pertencer a root e não ser graváveis por usuários comuns. O destino deve ser o helper mantido pelo Ubuntu. Na máquina original, um teste PAM em terminal e depois Super+L foram confirmados pelo usuário. Antes de testar em outra instalação, mantenha uma TTY acessível e uma sessão de recuperação. O repositório não coleta senhas nem instala um teste que armazene credenciais.
+Intermediate directories must belong to root and must not be writable by ordinary users. The destination must be Ubuntu's maintained helper. On the original machine, the owner confirmed both a terminal PAM test and an actual Super+L unlock. Keep a TTY and recovery session available before testing another installation. This repository does not collect passwords or install a credential-recording test tool.
 
-## Quadrados magenta e pretos no seletor
+## Magenta and black squares in the file picker
 
-O diálogo é do Caelestia, não do Nautilus. O Hyprland oficial configurava `qtengine`, mas o runtime Qt disponível não tinha esse plugin. Usar `gtk3`, já presente, resolveu os ícones de pastas. Alguns ícones de arquivos continuaram falhando pelo provedor `Quickshell.iconPath` com fallback.
+This dialog belongs to Caelestia, not Nautilus. Upstream Hyprland configuration selected `qtengine`, but the available Qt runtime lacked that plugin. Using the existing `gtk3` plugin fixed folder icons. File icons still failed through the `Quickshell.iconPath` provider with a fallback.
 
-A solução confirmada foi o patch QML: arquivos comuns usam `Image` com o SVG correspondente de `/usr/share/icons/Papirus-Dark/64x64/mimetypes/`, e um ícone genérico existente quando necessário. Pastas e imagens mantêm seu caminho de exibição. Esse é o tema já utilizado no host; não há download de ícones.
+The confirmed workaround is the QML patch: ordinary files use `Image` with the corresponding SVG under `/usr/share/icons/Papirus-Dark/64x64/mimetypes/`, falling back to an existing generic icon when necessary. Folders and image previews retain their display paths. These icons already existed in the host's theme; no icon download was needed.
 
-O patch depende de **Papirus-Dark instalado e desses caminhos existirem**. Se outro computador usa Adwaita, Yaru ou outro tema, adapte a resolução de ícones antes de aplicar. O patch não promete descobrir automaticamente qualquer tema escolhido no Files.
+The patch requires **Papirus-Dark and those paths to exist**. For Adwaita, Yaru, or another theme, adapt icon resolution before applying it. The workaround does not automatically discover every theme selected in Files.
 
-Tentativas de herança em `~/.local/share/icons` e `~/.icons` não resolveram e foram removidas. A instalação de Breeze foi cancelada: ele não é necessário nesta solução.
+Theme inheritance overrides under `~/.local/share/icons` and `~/.icons` did not resolve the issue and were removed. Installing Breeze was canceled; it is not required for this solution.
 
-## Shell sem aceleração após reiniciar
+## Missing acceleration after a Shell restart
 
-Reinicie a partir do terminal da sessão Hyprland. Um terminal GNOME/remoto pode ter WAYLAND_DISPLAY e ambiente de bibliotecas diferentes. Durante o diagnóstico houve falha EGL ao iniciar de fora da sessão; reiniciar no terminal correto recuperou a interface. Não fixe renderização por software como correção.
+Restart from the Hyprland session's terminal. GNOME or remote terminals may have a different WAYLAND_DISPLAY and library environment. Starting from outside the session caused EGL failures during diagnosis; restarting from the correct terminal restored rendering. Do not permanently force software rendering as a workaround.
