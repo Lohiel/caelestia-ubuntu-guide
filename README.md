@@ -1,6 +1,6 @@
 # Caelestia on Ubuntu with Hyprland
 
-An English guide based on a real installation on **Ubuntu 26.04.1 LTS**, using an **ASUS VivoBook X1504VA** with an Intel i5-1334U, Intel graphics/i915, and **6.9 GiB of usable RAM**.
+A guide based on a real **Ubuntu 26.04.1 LTS** installation with Intel graphics/i915 and **6.9 GiB of usable RAM**.
 
 The goal is to run the official Caelestia Shell, CLI, and dotfiles while keeping GNOME and GDM available for recovery. This repository is an independent Ubuntu adaptation, not an official Caelestia distribution.
 

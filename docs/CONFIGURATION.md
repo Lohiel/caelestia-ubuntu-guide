@@ -20,7 +20,7 @@ Prefer user override files to editing upstream defaults. This Hyprland revision 
 
 ## Keyboard and touchpad
 
-The example uses the Brazilian `br` layout, sensitivity `0.3`, scroll factor `1.0`, and allows touchpad movement while typing. The owner confirmed these settings on the reference VivoBook; adapt them to your physical keyboard and preferences. Not every keyboard sold in Brazil uses the same layout.
+The example uses the Brazilian `br` layout, sensitivity `0.3`, scroll factor `1.0`, and allows touchpad movement while typing. The owner confirmed these settings on the reference system; adapt them to your physical keyboard and preferences. Not every keyboard sold in Brazil uses the same layout.
 
 After editing, run `hyprctl reload` **from a Hyprland terminal** and check `hyprctl configerrors` if supported by your version.
 
