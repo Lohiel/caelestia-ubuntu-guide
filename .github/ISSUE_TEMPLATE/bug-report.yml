@@ -1,0 +1,34 @@
+name: Report a broken step
+description: Help fix an installation, configuration, or documentation problem.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Remove private data from logs. Never include passwords, tokens, network names, or personal paths."
+  - type: input
+    id: environment
+    attributes:
+      label: Ubuntu version and graphics driver
+      placeholder: "Ubuntu release; Intel/i915, AMD, or NVIDIA driver (no device brand or RAM amount needed)"
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Component revisions
+      description: "Include the guide commit and Hyprland, Shell, CLI, and Nix versions where available."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: "Link to the guide section, provide the command, and describe expected and actual behavior."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: "Share only the relevant excerpt after reviewing it for private information."
+      render: shell

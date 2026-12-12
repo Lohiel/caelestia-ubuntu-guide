@@ -1,0 +1,37 @@
+name: Share a setup report
+description: Record what worked and what still needs testing on another installation.
+title: "[Setup report]: "
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Ubuntu version and graphics driver
+      description: "Hardware brand and RAM amount are not required."
+    validations:
+      required: true
+  - type: textarea
+    id: revisions
+    attributes:
+      label: Tested revisions and environment
+      description: "Guide commit, component versions, and whether this was physical hardware or a VM."
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmed checks
+      description: "Check only features you personally tested. Leave untested features unchecked."
+      options:
+        - label: "GDM login and GPU rendering"
+        - label: "GNOME recovery session"
+        - label: "Keyboard, touchpad, and application shortcuts"
+        - label: "Correct password unlocks; incorrect password is rejected"
+        - label: "Wallpaper picker, dynamic colors, and file icons"
+        - label: "Audio, microphone, Wi-Fi, and Bluetooth"
+        - label: "Brightness and suspend/resume"
+        - label: "Browser screen sharing"
+  - type: textarea
+    id: differences
+    attributes:
+      label: Changes, failures, or steps that need clarification
+      description: "Do not include credentials or private logs."
